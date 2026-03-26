@@ -1,0 +1,56 @@
+{
+  "id": "a2a-client",
+  "name": "A2A Client",
+  "version": "1.0.0",
+  "description": "Call external A2A (Agent-to-Agent) protocol agents from OpenClaw",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "peers": {
+        "type": "array",
+        "description": "List of known A2A agent peers",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Unique name for this agent peer"
+            },
+            "url": {
+              "type": "string",
+              "description": "Base URL of the A2A agent"
+            },
+            "auth": {
+              "type": "object",
+              "description": "Authentication configuration",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["bearer"]
+                },
+                "token": {
+                  "type": "string",
+                  "description": "Bearer token (direct)"
+                },
+                "tokenEnv": {
+                  "type": "string",
+                  "description": "Environment variable name containing the bearer token"
+                }
+              }
+            },
+            "description": {
+              "type": "string",
+              "description": "Optional override description for this agent"
+            }
+          },
+          "required": ["name", "url"]
+        }
+      },
+      "timeoutMs": {
+        "type": "number",
+        "description": "Request timeout in milliseconds (default: 30000)",
+        "default": 30000
+      }
+    }
+  }
+}
